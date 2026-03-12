@@ -1,71 +1,47 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
-import "./App.css";
+import React, { useState } from "react";
+import Login from "./components/Login";
+import Dashboard from "./components/Dashboard";
+import Booking from "./components/Booking";
+import "./styles/main.css";
 
 function App() {
-  const [services, setServices] = useState([]);
-  const [selected, setSelected] = useState(null);
+
+  const [screen, setScreen] = useState("login");
   const [date, setDate] = useState("");
-  const [time, setTime] = useState("");
+  const [service, setService] = useState("");
 
-  useEffect(() => {
-    axios.get("http://127.0.0.1:8000/services")
-      .then(res => setServices(res.data))
-      .catch(err => console.log(err));
-  }, []);
+  const handleLogin = () => {
+    setScreen("dashboard");
+  };
 
-  const book = async () => {
-    try {
-      await axios.post("http://127.0.0.1:8000/book", {
-        service_id: selected.id,
-        date,
-        time
-      });
-      alert("Booking successful!");
-    } catch (err) {
-      alert("Booking failed");
-    }
+  const handleBook = (selectedService) => {
+    setService(selectedService);
+    setScreen("booking");
+  };
+
+  const handleDateSelect = (selectedDate) => {
+    setDate(selectedDate);
   };
 
   return (
-    <div className="container">
-      <h1 className="title">KIGEHIARTS</h1>
-      <p className="subtitle">Choose Your Perfect Look</p>
+    <div>
 
-      {!selected && (
-        <div className="grid">
-          {services.map(service => (
-            <div className="card" key={service.id}>
-              <img src={service.image} alt="" />
-              <h3>{service.name}</h3>
-              <p>Ksh {service.price}</p>
-              <button onClick={() => setSelected(service)}>
-                View & Book
-              </button>
-            </div>
-          ))}
-        </div>
+      {screen === "login" && (
+        <Login onLogin={handleLogin} />
       )}
 
-      {selected && (
-        <div className="booking">
-          <h2>{selected.name}</h2>
-
-          <label>Date</label>
-          <input type="date" onChange={e => setDate(e.target.value)} />
-
-          <label>Time</label>
-          <input type="time" onChange={e => setTime(e.target.value)} />
-
-          <button className="pay" onClick={book}>
-            Process Booking
-          </button>
-
-          <button onClick={() => setSelected(null)}>
-            Back
-          </button>
-        </div>
+      {screen === "dashboard" && (
+        <Dashboard onBook={handleBook} />
       )}
+
+      {screen === "booking" && (
+        <Booking
+          service={service}
+          date={date}
+          setDate={handleDateSelect}
+        />
+      )}
+
     </div>
   );
 }

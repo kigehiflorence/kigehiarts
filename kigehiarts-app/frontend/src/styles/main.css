@@ -1,143 +1,192 @@
 body{
-  margin:0;
-  font-family:'Poppins', sans-serif;
-  background:#f4f4f4;
+margin:0;
+font-family:Poppins, sans-serif;
+background:#f4f4f4;
+display:flex;
+justify-content:center;
 }
 
-:root{
-  --pink:#f27c8b;
-  --lightpink:#fde7eb;
-  --gold:#c89b3c;
-  --goldgradient:linear-gradient(90deg,#c89b3c,#e5c16d);
+/* PHONE FRAME */
+
+.phone{
+width:360px;
+height:720px;
+background:white;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
 }
 
-/* LOGIN */
+/* HEADER */
 
-.login-container{
-  height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:var(--lightpink);
+.topbar{
+height:40px;
+background:linear-gradient(90deg,#e96d88,#d3a64c);
 }
 
-.login-card{
-  background:white;
-  padding:30px;
-  width:320px;
-  border-radius:20px;
-  box-shadow:0 10px 25px rgba(0,0,0,0.1);
-  text-align:center;
+/* LOGIN SCREEN */
+
+.login{
+height:100%;
+background:#f7cdd2;
+display:flex;
+flex-direction:column;
+align-items:center;
+padding-top:60px;
 }
 
-.login-card h1{
-  color:#d05d77;
+.login h1{
+font-size:42px;
+letter-spacing:3px;
+color:#9d2d4b;
 }
 
-.login-input{
-  width:100%;
-  padding:12px;
-  margin:10px 0;
-  border-radius:10px;
-  border:1px solid #eee;
+.subtitle{
+font-family:cursive;
+margin-bottom:40px;
 }
 
-.login-btn{
-  background:var(--pink);
-  color:white;
-  padding:12px;
-  border:none;
-  width:100%;
-  border-radius:20px;
-  cursor:pointer;
+.login input{
+width:200px;
+padding:10px;
+margin:8px;
+border-radius:6px;
+border:none;
 }
 
-/* BANNER */
+.login button{
+margin-top:10px;
+padding:10px 25px;
+background:#e96d88;
+border:none;
+color:white;
+border-radius:6px;
+}
+
+.signup{
+margin-top:15px;
+font-size:14px;
+}
+
+.signup span{
+color:#e96d88;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+padding:15px;
+}
 
 .banner{
-  margin:20px;
-  background:#ffe3e8;
-  border-radius:20px;
-  padding:20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+background:#f6cfd5;
+border-radius:15px;
+padding:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
 }
 
 .banner img{
-  width:120px;
+width:110px;
 }
 
-/* SERVICES */
-
-.services-grid{
-  padding:20px;
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:20px;
+.services{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
 }
 
 .service-card{
-  background:white;
-  border-radius:20px;
-  overflow:hidden;
-  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+background:white;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+overflow:hidden;
+text-align:center;
 }
 
 .service-card img{
-  width:100%;
-  height:150px;
-  object-fit:cover;
+width:100%;
+height:120px;
+object-fit:cover;
 }
 
-.service-content{
-  padding:15px;
-  text-align:center;
+.service-card h4{
+margin:5px;
 }
 
-.book-btn{
-  background:var(--pink);
-  border:none;
-  color:white;
-  padding:10px 16px;
-  border-radius:20px;
-  cursor:pointer;
+.service-card button{
+margin-bottom:10px;
+background:#e96d88;
+color:white;
+border:none;
+padding:6px 10px;
+border-radius:12px;
+font-size:12px;
 }
 
 /* BOOKING */
 
-.booking-container{
-  padding:20px;
+.booking{
+padding:15px;
 }
 
-.booking-header{
-  background:var(--goldgradient);
-  color:white;
-  padding:12px;
-  text-align:center;
-  border-radius:10px;
+.section-title{
+background:linear-gradient(90deg,#b9872a,#e0c060);
+color:white;
+padding:8px;
+margin:10px 0;
+text-align:center;
 }
 
-.time-picker{
-  display:flex;
-  gap:10px;
-  justify-content:center;
-  margin:20px 0;
+.calendar{
+text-align:center;
+}
+
+.calendar-grid{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:5px;
+margin-top:10px;
+}
+
+.calendar-grid div{
+padding:6px;
+}
+
+.designs{
+display:flex;
+gap:8px;
+overflow-x:auto;
+}
+
+.designs img{
+width:55px;
+height:55px;
+border-radius:6px;
+}
+
+.time{
+display:flex;
+justify-content:center;
+gap:5px;
+margin:15px 0;
 }
 
 .time-box{
-  background:#f7b5c0;
-  color:white;
-  padding:10px;
-  border-radius:8px;
+background:#f28ea2;
+padding:8px;
+color:white;
+border-radius:4px;
 }
 
-.pay-btn{
-  background:var(--pink);
-  padding:14px;
-  border:none;
-  width:100%;
-  border-radius:20px;
-  color:white;
-  cursor:pointer;
+.payment-btn{
+width:100%;
+padding:12px;
+background:#f28ea2;
+border:none;
+color:white;
+border-radius:18px;
+margin-top:20px;
 }

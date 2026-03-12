@@ -1,34 +1,35 @@
 import React from "react";
-import "../styles/main.css";
 
-function Login() {
-  return (
-    <div className="login-container">
-      <div className="login-card">
-        <h1>KigehiArts</h1>
+function Login(){
 
-        <input
-          className="login-input"
-          type="text"
-          placeholder="Username"
-        />
+return(
 
-        <input
-          className="login-input"
-          type="password"
-          placeholder="Password"
-        />
+<div className="phone">
 
-        <button className="login-btn">
-          Login
-        </button>
+<div className="topbar"></div>
 
-        <p>
-          Not a member? <span style={{color:"#f27c8b"}}>Sign up</span>
-        </p>
-      </div>
-    </div>
-  );
+<div className="login">
+
+<h1>KIGEHIARTS</h1>
+
+<p className="subtitle">Makeup Services</p>
+
+<input placeholder="Username"/>
+
+<input type="password" placeholder="Password"/>
+
+<button>LOGIN</button>
+
+<p className="signup">
+Not a member ? <span>Sign up here</span>
+</p>
+
+</div>
+
+</div>
+
+)
+
 }
 
-export default Login;
+export default Login
